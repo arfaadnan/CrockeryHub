@@ -1,0 +1,188 @@
+{% extends "products/base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+
+        <h2 class="fw-bold">
+            📞 Contact CrockeryHub
+        </h2>
+
+        <p class="text-muted">
+            We'd love to hear from you. Send us a message or contact us directly on WhatsApp.
+        </p>
+
+    </div>
+
+    <div class="row">
+
+        <div class="col-lg-7">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h4 class="mb-0">
+                        Contact Form
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <form method="POST">
+
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                name="name"
+                                class="form-control"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                name="email"
+                                class="form-control"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Subject
+                            </label>
+
+                            <input
+                                type="text"
+                                name="subject"
+                                class="form-control"
+                                required>
+
+                        </div>
+
+                        <div class="mb-3">
+
+                            <label class="form-label">
+                                Message
+                            </label>
+
+                            <textarea
+                                name="message"
+                                rows="5"
+                                class="form-control"
+                                required></textarea>
+
+                        </div>
+
+                        <button
+                            type="submit"
+                            class="btn btn-dark w-100">
+
+                            📩 Send Message
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-5">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-success text-white">
+
+                    <h4 class="mb-0">
+                        Contact Information
+                    </h4>
+
+                </div>
+
+                <div class="card-body">
+
+                    <p>
+
+                        <strong>🏪 Store Name:</strong><br>
+
+                        CrockeryHub
+
+                    </p>
+
+                    <p>
+
+                        <strong>📍 Address:</strong><br>
+
+                        Karachi, Pakistan
+
+                    </p>
+
+                    <p>
+
+                        <strong>📞 Phone:</strong><br>
+
+                        +92 300 1234567
+
+                    </p>
+
+                    <p>
+
+                        <strong>✉ Email:</strong><br>
+
+                        info@crockeryhub.com
+
+                    </p>
+
+                    <hr>
+
+                    <div class="text-center">
+
+                        <h5 class="mb-3">
+
+                            💬 Chat on WhatsApp
+
+                        </h5>
+
+                        <a
+                            href="https://wa.me/923223489220?text=Hello%20CrockeryHub,%20I%20want%20to%20know%20about%20your%20products."
+                            target="_blank"
+                            class="btn btn-success btn-lg w-100">
+
+                            📱 WhatsApp Now
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

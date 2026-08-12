@@ -1,0 +1,329 @@
+{% extends "products/base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+
+            <h3>📦 Order #{{ order.id }}</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row mb-4">
+
+                <div class="col-md-6">
+
+                    <p>
+                        <strong>Customer:</strong>
+                        {{ order.customer_name }}
+                    </p>
+
+                    <p>
+                        <strong>Phone:</strong>
+                        {{ order.phone }}
+                    </p>
+
+                    <p>
+                        <strong>City:</strong>
+                        {{ order.city }}
+                    </p>
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <p>
+                        <strong>Date:</strong>
+                        {{ order.created_at }}
+                    </p>
+
+                    <p>
+                        <strong>Total:</strong>
+                        <span class="text-success fw-bold">
+                            Rs. {{ order.total_amount }}
+                        </span>
+                    </p>
+
+                    <p>
+
+                        <strong>Status:</strong>
+
+                        {% if order.status == "Pending" %}
+
+                            <span class="badge bg-warning text-dark">
+                                Pending
+                            </span>
+
+                        {% elif order.status == "Confirmed" %}
+
+                            <span class="badge bg-info">
+                                Confirmed
+                            </span>
+
+                        {% elif order.status == "Shipped" %}
+
+                            <span class="badge bg-primary">
+                                Shipped
+                            </span>
+
+                        {% elif order.status == "Delivered" %}
+
+                            <span class="badge bg-success">
+                                Delivered
+                            </span>
+
+                        {% endif %}
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <h4 class="mb-4">
+                🚚 Order Tracking
+            </h4>
+
+            <div class="row text-center mb-5">
+
+                <div class="col">
+
+                    {% if order.status == "Pending" or order.status == "Confirmed" or order.status == "Shipped" or order.status == "Delivered" %}
+
+                        <div class="p-3 rounded bg-warning text-dark shadow">
+
+                            <h2>📦</h2>
+
+                            <strong>Pending</strong>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="p-3 rounded border">
+
+                            <h2>📦</h2>
+
+                            Pending
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="col">
+
+                    {% if order.status == "Confirmed" or order.status == "Shipped" or order.status == "Delivered" %}
+
+                        <div class="p-3 rounded bg-info text-white shadow">
+
+                            <h2>✅</h2>
+
+                            <strong>Confirmed</strong>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="p-3 rounded border">
+
+                            <h2>✅</h2>
+
+                            Confirmed
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="col">
+
+                    {% if order.status == "Shipped" or order.status == "Delivered" %}
+
+                        <div class="p-3 rounded bg-primary text-white shadow">
+
+                            <h2>🚚</h2>
+
+                            <strong>Shipped</strong>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="p-3 rounded border">
+
+                            <h2>🚚</h2>
+
+                            Shipped
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="col">
+
+                    {% if order.status == "Delivered" %}
+
+                        <div class="p-3 rounded bg-success text-white shadow">
+
+                            <h2>🎉</h2>
+
+                            <strong>Delivered</strong>
+
+                        </div>
+
+                    {% else %}
+
+                        <div class="p-3 rounded border">
+
+                            <h2>🎉</h2>
+
+                            Delivered
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <h4 class="mb-3">
+
+                🛍 Ordered Products
+
+            </h4>
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Image</th>
+
+                        <th>Product</th>
+
+                        <th>Price</th>
+
+                        <th>Quantity</th>
+
+                        <th>Total</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in order.items.all %}
+
+                    <tr>
+
+                        <td width="120">
+
+                            {% if item.product.image %}
+
+                                <img
+                                    src="{{ item.product.image.url }}"
+                                    class="img-fluid rounded"
+                                    style="height:80px;object-fit:cover;">
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {{ item.product.name }}
+
+                        </td>
+
+                        <td>
+
+                            Rs. {{ item.price }}
+
+                        </td>
+
+                        <td>
+
+                            {{ item.quantity }}
+
+                        </td>
+
+                        <td>
+
+                            Rs. {% widthratio item.price 1 item.quantity %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <div class="text-end">
+
+                <h4>
+
+                    Grand Total :
+
+                    <span class="text-success">
+
+                        Rs. {{ order.total_amount }}
+
+                    </span>
+
+                </h4>
+
+            </div>
+
+            <hr>
+
+            <a
+                href="{% url 'download_invoice' order.id %}"
+                class="btn btn-primary">
+
+                📄 Download Invoice
+
+            </a>
+
+            <a
+                href="{% url 'my_orders' %}"
+                class="btn btn-secondary">
+
+                ← Back to My Orders
+
+            </a>
+
+            <a
+                href="{% url 'products' %}"
+                class="btn btn-dark">
+
+                Continue Shopping
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

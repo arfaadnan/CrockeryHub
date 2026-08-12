@@ -1,0 +1,112 @@
+{% extends 'products/base.html' %}
+
+{% block content %}
+
+<h1 class="mb-4">🛒 Your Cart</h1>
+
+{% for item in cart_products %}
+
+<div class="card mb-3 shadow-sm">
+
+    <div class="card-body">
+
+        <div class="row align-items-center">
+
+            <!-- Product Image -->
+            <div class="col-md-3">
+
+                {% if item.product.image %}
+                <img src="{{ item.product.image.url }}"
+                     class="img-fluid rounded"
+                     style="height:150px;width:150px;object-fit:cover;">
+                {% endif %}
+
+            </div>
+
+            <!-- Product Info -->
+            <div class="col-md-4">
+
+                <h4>{{ item.product.name }}</h4>
+
+                <p>Price: Rs. {{ item.product.price }}</p>
+
+                <h5>Subtotal: Rs. {{ item.subtotal }}</h5>
+
+            </div>
+
+            <!-- Quantity -->
+            <div class="col-md-3">
+
+                <div class="d-flex align-items-center gap-2">
+
+                    <a href="{% url 'decrease_quantity' item.product.id %}"
+                       class="btn btn-outline-dark">
+                        -
+                    </a>
+
+                    <strong>{{ item.quantity }}</strong>
+
+                    <a href="{% url 'increase_quantity' item.product.id %}"
+                       class="btn btn-outline-dark">
+                        +
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- Remove -->
+            <div class="col-md-2 text-end">
+
+                <a href="{% url 'remove_from_cart' item.product.id %}"
+                   class="btn btn-danger">
+
+                    Remove
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% empty %}
+
+<div class="alert alert-info">
+
+    Your cart is empty.
+
+</div>
+
+{% endfor %}
+
+<hr>
+
+<div class="text-end">
+
+    <h3>Total : Rs. {{ total }}</h3>
+
+    <a href="{% url 'products' %}"
+       class="btn btn-secondary">
+
+        Continue Shopping
+
+    </a>
+
+    {% if cart_products %}
+
+    <a href="{% url 'checkout' %}"
+       class="btn btn-success">
+
+        Proceed to Checkout
+
+    </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

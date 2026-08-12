@@ -1,0 +1,141 @@
+{% extends "products/base.html" %}
+
+{% block content %}
+
+<div class="container mt-5">
+
+    <h1 class="mb-4 text-center">
+        🛍️ Checkout
+    </h1>
+
+    <div class="card shadow">
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="customer_name"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        name="email"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Phone Number
+                    </label>
+
+                    <input
+                        type="text"
+                        name="phone"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Delivery Address
+                    </label>
+
+                    <textarea
+                        name="address"
+                        rows="3"
+                        class="form-control"
+                        required></textarea>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        City
+                    </label>
+
+                    <input
+                        type="text"
+                        name="city"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <hr>
+
+                <h4>
+                    🎟 Coupon Code
+                </h4>
+
+                <input
+                    type="text"
+                    name="coupon"
+                    class="form-control"
+                    placeholder="Enter Coupon Code">
+
+                <br>
+
+                {% if error %}
+
+                <div class="alert alert-danger">
+
+                    {{ error }}
+
+                </div>
+
+                {% endif %}
+
+                <div class="alert alert-success">
+
+                    <h4 class="mb-0">
+
+                        Total Amount :
+                        <strong>
+                            Rs. {{ total }}
+                        </strong>
+
+                    </h4>
+
+                </div>
+
+                <button
+                    class="btn btn-success btn-lg w-100">
+
+                    🛒 Place Order
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
